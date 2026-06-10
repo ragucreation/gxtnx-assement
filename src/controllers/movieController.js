@@ -9,12 +9,12 @@ exports.getAllMovies = async (req, res) => {
       filter.name = name;
     }
 
-    const offset = page * limit;
+    const offset = (page - 1) * limit;
 
     const movies = await Movie.find(filter, limit, offset);
 
     const db = require("../../database/db");
-    const totalCount = await db("movies").count("* as count").first();
+    const totalCount = await db("movies").whereNull("deleted_at").count("* as count").first();
 
     sendResponse(res, {
       data: movies,
@@ -59,7 +59,17 @@ exports.getMovieById = async (req, res) => {
 
 exports.createMovie = async (req, res) => {
   try {
-    const { name, yearOfRelease, plot, producer, actors } = req.body;
+    const { name, yearOfRelease, plot, producer } = req.body;
+    let actorsList = req.body.actors || req.body['actors[]'];
+    if (actorsList) {
+      if (typeof actorsList === 'string') {
+        actorsList = [actorsList];
+      } else if (!Array.isArray(actorsList)) {
+        actorsList = [];
+      }
+    } else {
+      actorsList = [];
+    }
 
     let posterUrl = req.body.poster;
 
@@ -86,7 +96,7 @@ exports.createMovie = async (req, res) => {
       plot,
       poster: posterUrl,
       producer,
-      actors,
+      actors: actorsList,
     });
 
     sendResponse(res, {
@@ -106,23 +116,31 @@ exports.createMovie = async (req, res) => {
 
 exports.updateMovie = async (req, res) => {
   try {
-    const { name, yearOfRelease, plot, producer, actors } = req.body;
+    const { name, yearOfRelease, plot, producer } = req.body;
+    let actorsList = req.body.actors || req.body['actors[]'];
+    if (actorsList !== undefined) {
+      if (typeof actorsList === 'string') {
+        actorsList = [actorsList];
+      } else if (!Array.isArray(actorsList)) {
+        actorsList = [];
+      }
+    }
 
     let posterUrl = req.body.poster;
 
     if (req.file) {
       posterUrl = `${req.protocol}://${
         req.get("X-Forwarded-Host") || req.get("Host")
-      }/uploads/posters/${req.file.filename}`;
+      }/uploads/images/${req.file.filename}`;
     }
 
     const dataToUpdate = {};
     if (name !== undefined) dataToUpdate.name = name;
     if (yearOfRelease !== undefined) dataToUpdate.yearOfRelease = yearOfRelease;
-    // if (plot !== undefined) dataToUpdate.plot = plot;
+    if (plot !== undefined) dataToUpdate.plot = plot;
     if (posterUrl !== undefined) dataToUpdate.poster = posterUrl;
     if (producer !== undefined) dataToUpdate.producer = producer;
-    if (actors !== undefined) dataToUpdate.actors = actors;
+    if (actorsList !== undefined) dataToUpdate.actors = actorsList;
 
     const updatedMovie = await Movie.findByIdAndUpdate(
       req.params.id,
