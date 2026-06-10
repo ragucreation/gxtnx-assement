@@ -64,9 +64,10 @@ const Actors = ({ viewState, editState, addState }) => {
   };
 
   useEffect(() => {
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       handleSearch();
-    }, 1000);
+    }, 300);
+    return () => clearTimeout(timer);
   }, [searchText]);
 
   return (
