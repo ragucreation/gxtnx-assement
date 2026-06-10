@@ -17,11 +17,7 @@ exports.protect = async (req, res, next) => {
     const token = authHeader.split(" ")[1];
 
     const decodedExp = jwt.decode(token);
-    if (
-      decodedExp &&
-      decodedExp.exp * 1000 + new Date().getTimezoneOffset() * 60000 <
-        Date.now()
-    ) {
+    if (decodedExp && decodedExp.exp * 1000 < Date.now()) {
       throw new Error("Token expired manually");
     }
 
