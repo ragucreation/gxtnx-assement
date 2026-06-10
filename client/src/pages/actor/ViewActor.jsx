@@ -12,17 +12,24 @@ const ViewActor = () => {
   const { actors = [] } = useSelector(selectActor);
   const { fetchActors, navigate } = Common();
   const [actor, setActor] = useState(null);
-
-  const onLoad = async () => {
-    const data = actors.find((d) => d.id == id);
-    if (!data) await fetchActors();
-    if (data) {
-      setActor(actors.find((a) => a.id == id));
-    }
-  };
+  const [firstTime, setFirstTime] = useState(true);
 
   useEffect(() => {
-    onLoad();
+    const loadData = async () => {
+      const data = actors.find((d) => d.id == id);
+      if (!data && firstTime) {
+        setFirstTime(false);
+        await fetchActors();
+      }
+    };
+    loadData();
+  }, [id, actors, firstTime]);
+
+  useEffect(() => {
+    const data = actors.find((d) => d.id == id);
+    if (data) {
+      setActor(data);
+    }
   }, [id, actors]);
 
   return (
