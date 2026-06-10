@@ -223,3 +223,25 @@
 - **Code/Technical Details:**
   - **File:** `package.json`
   - **Change:** Added `concurrently` to `"devDependencies"`.
+
+---
+
+### Bug #21: Missing bcrypt Dependency
+
+- **Feature/Page Affected:** User Registration / Login
+- **Symptom (Plain English):** Users were completely unable to register or log in, as the backend server would crash immediately on startup due to missing `bcrypt` package dependencies.
+- **Fix Summary (Plain English):** Installed `bcrypt` as a dependency in the root package configurations.
+- **Code/Technical Details:**
+  - **File:** `package.json`
+  - **Change:** Installed `bcrypt` to standard dependencies.
+
+---
+
+### Bug #22: Incompatible showToast Parameter Signature
+
+- **Feature/Page Affected:** Client Toast Notifications
+- **Symptom (Plain English):** Success and error toast notifications (e.g. during Login or Registration) were blank or did not display at all.
+- **Fix Summary (Plain English):** Updated the global `showToast` helper in `common.js` to accept both the single-object signature `({ message, type })` and the two-argument signature `(message, type)`.
+- **Code/Technical Details:**
+  - **File:** `client/src/common/common.js` (line 93)
+  - **Change:** Overloaded `showToast` to dynamically construct and dispatch the correct toast payload.
