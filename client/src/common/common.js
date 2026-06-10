@@ -90,8 +90,12 @@ const Common = () => {
   const updateMovies = (list = []) => {
     dispatch(movieActions(list));
   };
-  const showToast = (toastMessage) => {
-    dispatch(showToastWithTimeout(toastMessage));
+  const showToast = (messageOrObj, type) => {
+    if (typeof messageOrObj === "object" && messageOrObj !== null) {
+      dispatch(showToastWithTimeout(messageOrObj));
+    } else {
+      dispatch(showToastWithTimeout({ message: messageOrObj, type }));
+    }
   };
   const onClose = () => {
     setToast({ message: "", type: "" });
