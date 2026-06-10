@@ -31,18 +31,10 @@ const Common = () => {
       dispatch(successAction(list));
     } catch (err) {
       console.error(err);
-
-      if (err?.response?.status !== 500) {
-        showToast({
-          message: err?.response?.data?.message || "Something went wrong",
-          type: "error",
-        });
-      }
-
-      if (err?.response?.status === 500) {
-        if (setLoading) setLoading(true);
-        return;
-      }
+      showToast({
+        message: err?.response?.data?.message || "Something went wrong",
+        type: "error",
+      });
     } finally {
       if (setLoading) setLoading(false);
     }
@@ -82,19 +74,12 @@ const Common = () => {
     } catch (err) {
       console.error(err);
       if (err?.response?.data?.message == "Token refreshed") {
-        handleTokenExpired();
+        LogoutModal();
       } else {
-        // Set error toast
-        if (err?.response?.status !== 500) {
-          showToast({
-            message: err?.response?.data?.message || "Failed to fetch Movies",
-            type: "error",
-          });
-        }
-      }
-      if (err?.response?.status === 500) {
-        if (setLoading) setLoading(true);
-        return;
+        showToast({
+          message: err?.response?.data?.message || "Failed to fetch Movies",
+          type: "error",
+        });
       }
     } finally {
       if (setLoading) setLoading(false);
@@ -116,7 +101,7 @@ const Common = () => {
     dispatch,
     navigate,
     LogoutModal,
-    TokenRefreshedModal: "",
+    TokenRefreshedModal: LogoutModal,
     fetchActors,
     updateActors,
     fetchProducers,
