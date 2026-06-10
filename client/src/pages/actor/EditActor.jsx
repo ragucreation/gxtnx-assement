@@ -42,7 +42,7 @@ const EditActor = () => {
         });
       }
     } else if (!firstTime) {
-      showToast({ message: "Actor Not Fount", type: "error" });
+      showToast({ message: "Actor Not Found", type: "error" });
     }
   };
   useEffect(() => {
