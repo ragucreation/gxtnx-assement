@@ -212,3 +212,14 @@
 - **Code/Technical Details:**
   - **File:** `client/src/pages/movie/ViewMovie.jsx` (line 52)
   - **Change:** Removed the "English Name" HTML info row.
+
+---
+
+### Bug #20: Missing concurrently Dependency
+
+- **Feature/Page Affected:** Project Script Execution
+- **Symptom (Plain English):** Running `npm run dev` to start both the frontend and backend servers crashed immediately because the `concurrently` command was not installed.
+- **Fix Summary (Plain English):** Installed `concurrently` as a devDependency in the root package configurations.
+- **Code/Technical Details:**
+  - **File:** `package.json`
+  - **Change:** Added `concurrently` to `"devDependencies"`.
