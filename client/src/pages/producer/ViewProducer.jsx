@@ -12,17 +12,24 @@ const ViewProducerPage = () => {
   const { producers = [] } = useSelector(selectProducer);
   const { fetchProducers, navigate } = Common();
   const [producer, setProducer] = useState(null);
-
-  const onLoad = async () => {
-    const data = producers.find((d) => d.id == id);
-    if (!data) await fetchProducers();
-    if (data) {
-      setProducer(producers.find((a) => a.id == id));
-    }
-  };
+  const [firstTime, setFirstTime] = useState(true);
 
   useEffect(() => {
-    onLoad();
+    const loadData = async () => {
+      const data = producers.find((d) => d.id == id);
+      if (!data && firstTime) {
+        setFirstTime(false);
+        await fetchProducers();
+      }
+    };
+    loadData();
+  }, [id, producers, firstTime]);
+
+  useEffect(() => {
+    const data = producers.find((d) => d.id == id);
+    if (data) {
+      setProducer(data);
+    }
   }, [id, producers]);
 
   return (
