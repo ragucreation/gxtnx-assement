@@ -20,9 +20,14 @@ const EditProducer = () => {
     dob: null,
     bio: "",
   });
+  const [firstTime, setFirstTime] = useState(true);
+
   const onLoad = async () => {
     const data = producers.find((d) => d.id == id);
-    if (!data) await fetchProducers();
+    if (!data && firstTime) {
+      setFirstTime(false);
+      await fetchProducers();
+    }
     if (data) {
       setFormData({
         name: data.name || "",
@@ -38,6 +43,8 @@ const EditProducer = () => {
           url: data.image,
         });
       }
+    } else if (!firstTime) {
+      showToast({ message: "Producer Not Found", type: "error" });
     }
   };
   useEffect(() => {
