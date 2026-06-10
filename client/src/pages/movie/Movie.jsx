@@ -61,20 +61,22 @@ const Movies = ({ viewState, editState, addState }) => {
     setFilter({ name: searchText });
 
     try {
-      const delay = Math.random() * 1000 + 500;
-      await new Promise((resolve) => setTimeout(resolve, delay));
-      const res = await GetMovie();
+      setLoading(true);
+      const res = await GetMovie({ name: searchText });
       const list = res?.data?.map((item) => ({ ...item, key: item.id })) || [];
-      const searchedList = list.filter((m) =>
-        m.name?.toLowerCase().includes(searchText.toLowerCase()),
-      );
-      updateMovies(searchedList);
+      updateMovies(list);
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
+
   useEffect(() => {
-    handleSearch();
+    const timer = setTimeout(() => {
+      handleSearch();
+    }, 300);
+    return () => clearTimeout(timer);
   }, [searchText]);
 
   return (
