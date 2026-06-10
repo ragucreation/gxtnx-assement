@@ -1,5 +1,10 @@
 # TECH ASSESSMENT
 
+## Bug Report
+🔗 [View Bug Report Document (Candidate_Bug_Report.md)](./Candidate_Bug_Report.md)
+
+---
+
 This repository contains both the frontend (React/Vite) and the backend (Node.js/Express) for the IMDB Clone application.
 
 ## Directory Structure
