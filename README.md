@@ -1,5 +1,5 @@
 # TECH ASSESSMENT
-
+RESULT DOC - https://docs.google.com/document/d/1KguaIYUqu2ORNDK5DelUhjpEg4cgadP9D9SDS5zPHqc/edit?usp=sharing
 ## Bug Report
 🔗 [View Bug Report Document (Candidate_Bug_Report.md)](./Candidate_Bug_Report.md)
 
