@@ -13,15 +13,24 @@ const ViewMovie = () => {
   const { fetchMovies, navigate } = Common();
   const [movie, setMovie] = useState(null);
 
-  const onLoad = async () => {
-    const data = movies.find((m) => m.id == id);
-    if (!data) await fetchMovies();
-    const selected = movies.find((m) => m.id == id);
-    if (selected) setMovie(selected);
-  };
+  const [firstTime, setFirstTime] = useState(true);
 
   useEffect(() => {
-    onLoad();
+    const loadData = async () => {
+      const data = movies.find((m) => m.id == id);
+      if (!data && firstTime) {
+        setFirstTime(false);
+        await fetchMovies();
+      }
+    };
+    loadData();
+  }, [id, movies, firstTime]);
+
+  useEffect(() => {
+    const data = movies.find((m) => m.id == id);
+    if (data) {
+      setMovie(data);
+    }
   }, [id, movies]);
 
   return (
@@ -49,10 +58,7 @@ const ViewMovie = () => {
               <span className="label">Name:</span>
               <span className="value">{movie?.name || "N/A"}</span>
             </div>
-            <div className="viewmovie-info-row">
-              <span className="label">English Name:</span>
-              <span className="value">{movie?.englishName || "N/A"}</span>
-            </div>
+
             <div className="viewmovie-info-row">
               <span className="label">Year of Release:</span>
               <span className="value">{movie?.yearOfRelease || "N/A"}</span>
